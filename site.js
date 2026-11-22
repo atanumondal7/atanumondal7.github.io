@@ -36,6 +36,7 @@
     initReveals();
     initLightbox();
     initCounters();
+    initWave();
   });
 
   /* ---------- error screen ---------- */
@@ -233,6 +234,283 @@
 
     var first = box.querySelector(".skill-item.is-active");
     select(first ? first.getAttribute("data-skill") : null);
+  }
+
+  /* ---------- waveform viewer (uart.html) ----------
+     Draws a real VCD capture on a canvas. Data is the JSON in #wave-data. */
+
+  function initWave() {
+    var root = document.getElementById("wave");
+    var dataEl = document.getElementById("wave-data");
+    if (!root || !dataEl) return;
+    var D;
+    try { D = JSON.parse(dataEl.textContent); } catch (e) { return; }
+
+    var cv = root.querySelector("canvas");
+    var ctx = cv.getContext("2d");
+    var names = root.querySelector(".wv-names");
+    var timeEl = root.querySelector("[data-wave-t]");
+    var ROW = 46, AXIS = 30;
+    var rows = D.sig.map(function (s) { return { n: s.n, k: s.k, c: s.c }; });
+    rows.splice(3, 0, { n: "frame", k: "frame", c: D.frames });
+    var H = AXIS + rows.length * ROW;
+    var view = { a: 0, b: D.end };
+    var cursor = D.mark;
+    var W = 0, dpr = 1, col = {};
+
+    names.style.paddingTop = AXIS + "px";
+    rows.forEach(function (r) {
+      var li = document.createElement("li");
+      li.style.height = ROW + "px";
+      li.innerHTML = '<span class="n"></span><span class="v"></span>';
+      li.firstChild.textContent = r.n;
+      names.appendChild(li);
+      r.vEl = li.lastChild;
+    });
+
+    function colors() {
+      var cs = getComputedStyle(document.documentElement);
+      ["--line", "--line-2", "--text", "--muted", "--signal", "--amber", "--x", "--pass", "--surface-2", "--bg"].forEach(function (k) {
+        col[k] = cs.getPropertyValue(k).trim() || "#888";
+      });
+    }
+
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = cv.parentNode.clientWidth;
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      cv.style.width = W + "px";
+      cv.style.height = H + "px";
+      draw();
+    }
+
+    function X(t) { return (t - view.a) / (view.b - view.a) * W; }
+    function T(x) { return view.a + x / W * (view.b - view.a); }
+
+    function valueAt(r, t) {
+      var v = null, i;
+      if (r.k === "frame") {
+        for (i = 0; i < r.c.length; i++) if (t >= r.c[i][0] && t <= r.c[i][1]) return r.c[i][3] ? "0x" + r.c[i][2] + "  stop=0" : "0x" + r.c[i][2];
+        return "idle";
+      }
+      for (i = 0; i < r.c.length; i++) { if (r.c[i][0] <= t) v = r.c[i][1]; else break; }
+      if (v === null) return "x";
+      return r.k === "bus" ? (v === "x" ? "x" : "0x" + v) : v;
+    }
+
+    function pulses(r) {
+      var out = [];
+      for (var i = 0; i < r.c.length; i++) if (r.c[i][1] === "1" && (i === 0 || r.c[i - 1][1] !== "1")) out.push(r.c[i][0]);
+      return out;
+    }
+
+    function hatch(x, y, w, h, color) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      ctx.strokeStyle = color; ctx.globalAlpha = 0.35; ctx.lineWidth = 1;
+      for (var k = -h; k < w; k += 7) { ctx.beginPath(); ctx.moveTo(x + k, y + h); ctx.lineTo(x + k + h, y); ctx.stroke(); }
+      ctx.restore();
+    }
+
+    function hexSeg(x0, x1, y, h, fill, stroke, label, labelColor, err) {
+      var cut = Math.min(6, (x1 - x0) / 2);
+      ctx.beginPath();
+      ctx.moveTo(x0 + cut, y); ctx.lineTo(x1 - cut, y); ctx.lineTo(x1, y + h / 2);
+      ctx.lineTo(x1 - cut, y + h); ctx.lineTo(x0 + cut, y + h); ctx.lineTo(x0, y + h / 2); ctx.closePath();
+      ctx.fillStyle = fill; ctx.fill();
+      ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke();
+      if (err) hatch(x0, y, x1 - x0, h, col["--x"]);
+      if (label && x1 - x0 > ctx.measureText(label).width + 14) {
+        ctx.fillStyle = labelColor; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(label, (x0 + x1) / 2, y + h / 2 + 1);
+      }
+    }
+
+    function draw() {
+      if (!W) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.font = "500 11px 'Geist Mono', ui-monospace, monospace";
+      var span = view.b - view.a, i, r, y;
+
+      // time axis and grid
+      var raw = span / Math.max(3, Math.floor(W / 120)), mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), step = mag;
+      [1, 2, 5, 10].some(function (m) { step = m * mag; return step >= raw; });
+      ctx.textBaseline = "middle"; ctx.textAlign = "left";
+      for (var t = Math.ceil(view.a / step) * step; t <= view.b; t += step) {
+        var x = Math.round(X(t)) + 0.5;
+        ctx.strokeStyle = col["--line"]; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x, AXIS - 6); ctx.lineTo(x, H); ctx.stroke();
+        ctx.fillStyle = col["--muted"];
+        var us = t / 1000;
+        ctx.fillText((us >= 1000 ? (us / 1000) + " ms" : (Math.round(us * 100) / 100) + " µs"), x + 5, 12);
+      }
+
+      for (i = 0; i < rows.length; i++) {
+        r = rows[i]; y = AXIS + i * ROW;
+        ctx.strokeStyle = col["--line"]; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, y + ROW - 0.5); ctx.lineTo(W, y + ROW - 0.5); ctx.stroke();
+        var top = y + 10, bot = y + ROW - 10, mid = y + ROW / 2;
+
+        if (r.k === "bit") {
+          var color = r.n === "rx_error" ? col["--x"] : (r.n === "rx_ready" ? col["--pass"] : col["--signal"]);
+          ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.lineJoin = "miter";
+          ctx.beginPath();
+          var prevY = null;
+          for (var k = 0; k < r.c.length; k++) {
+            var t0 = r.c[k][0], t1 = r.c[k + 1] ? r.c[k + 1][0] : D.end;
+            if (t1 < view.a || t0 > view.b) continue;
+            var lv = r.c[k][1], yy = lv === "1" ? top : bot;
+            var xa = Math.max(X(t0), -2), xb = Math.min(X(t1), W + 2);
+            // a pulse narrower than 3px is widened so it stays visible
+            if (lv === "1" && xb - xa < 3) { var cx0 = (xa + xb) / 2; xa = cx0 - 1.5; xb = cx0 + 1.5; }
+            if (prevY === null) ctx.moveTo(xa, yy); else { ctx.lineTo(xa, prevY); ctx.lineTo(xa, yy); }
+            ctx.lineTo(xb, yy);
+            prevY = yy;
+          }
+          ctx.stroke();
+          if (r.n === "rx_error") {
+            pulses(r).forEach(function (pt) {
+              if (pt < view.a || pt > view.b) return;
+              var px2 = X(pt);
+              ctx.fillStyle = col["--x"]; ctx.textAlign = px2 > W - 80 ? "right" : "left";
+              ctx.fillText("rx_error", px2 + (px2 > W - 80 ? -8 : 8), top + 3);
+            });
+          }
+        } else if (r.k === "bus") {
+          for (var j = 0; j < r.c.length; j++) {
+            var a = r.c[j][0], b = r.c[j + 1] ? r.c[j + 1][0] : D.end;
+            if (b < view.a || a > view.b) continue;
+            var x0 = Math.max(X(a), -2), x1 = Math.min(X(b), W + 2);
+            var isx = r.c[j][1] === "x";
+            hexSeg(x0, x1, top, bot - top, col["--surface-2"], isx ? col["--x"] : col["--signal"], isx ? "x" : r.c[j][1], col["--text"], isx);
+          }
+        } else if (r.k === "frame") {
+          r.c.forEach(function (f) {
+            if (f[1] < view.a || f[0] > view.b) return;
+            var bad = f[3];
+            var x0 = X(f[0]), x1 = X(f[1]);
+            hexSeg(x0, x1, top, bot - top, bad ? "rgba(255,122,122,0.12)" : col["--surface-2"], bad ? col["--x"] : col["--amber"], "0x" + f[2], col["--text"], bad);
+          });
+        }
+      }
+
+      // cursor
+      if (cursor !== null && cursor >= view.a && cursor <= view.b) {
+        var cx = Math.round(X(cursor)) + 0.5;
+        ctx.strokeStyle = col["--amber"]; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(cx, AXIS - 6); ctx.lineTo(cx, H); ctx.stroke();
+        ctx.fillStyle = col["--amber"];
+        ctx.beginPath(); ctx.moveTo(cx - 5, AXIS - 8); ctx.lineTo(cx + 5, AXIS - 8); ctx.lineTo(cx, AXIS - 1); ctx.closePath(); ctx.fill();
+      }
+      readout();
+    }
+
+    function readout() {
+      if (cursor === null) return;
+      timeEl.textContent = "t = " + (Math.round(cursor / 10) / 100) + " µs";
+      rows.forEach(function (r) {
+        var v = valueAt(r, cursor);
+        r.vEl.textContent = v;
+        r.vEl.className = "v" + (r.n === "rx_error" && v === "1" ? " is-x" : "");
+      });
+    }
+
+    function clamp(a, b) {
+      var minSpan = 1500, span = Math.max(minSpan, Math.min(b - a, D.end));
+      var mid = (a + b) / 2;
+      a = mid - span / 2; b = mid + span / 2;
+      if (a < 0) { b -= a; a = 0; }
+      if (b > D.end) { a -= b - D.end; b = D.end; }
+      return { a: Math.max(0, a), b: b };
+    }
+
+    var raf = 0;
+    function go(a, b, instant) {
+      var to = clamp(a, b);
+      cancelAnimationFrame(raf);
+      if (instant || reduceMotion) { view = to; draw(); return; }
+      var from = { a: view.a, b: view.b }, t0 = null, dur = 750;
+      // interpolate in log-space for the span so zooming feels even
+      function step(now) {
+        if (t0 === null) t0 = now;
+        var p = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        var s0 = from.b - from.a, s1 = to.b - to.a;
+        var span = s0 * Math.pow(s1 / s0, e);
+        var m0 = (from.a + from.b) / 2, m1 = (to.a + to.b) / 2, mid = m0 + (m1 - m0) * e;
+        view = { a: mid - span / 2, b: mid + span / 2 };
+        draw();
+        if (p < 1) raf = requestAnimationFrame(step);
+      }
+      raf = requestAnimationFrame(step);
+    }
+
+    function zoom(f, at) {
+      var c = at === undefined ? (view.a + view.b) / 2 : at;
+      var k = f > 0 ? 0.5 : 2;
+      go(c - (c - view.a) * k, c + (view.b - c) * k, true);
+    }
+
+    root.querySelectorAll("[data-wave-go]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.getAttribute("data-wave-go") === "fit") go(0, D.end); else { cursor = D.mark; go(D.focus[0], D.focus[1]); }
+      });
+    });
+    root.querySelectorAll("[data-wave-zoom]").forEach(function (b) {
+      b.addEventListener("click", function () { zoom(parseInt(b.getAttribute("data-wave-zoom"), 10)); });
+    });
+
+    var drag = null;
+    cv.addEventListener("pointerdown", function (e) {
+      cv.setPointerCapture(e.pointerId);
+      drag = { x: e.clientX, a: view.a, b: view.b, moved: false };
+      cancelAnimationFrame(raf);
+    });
+    cv.addEventListener("pointermove", function (e) {
+      var rect = cv.getBoundingClientRect(), x = e.clientX - rect.left;
+      if (drag) {
+        var dt = (drag.x - e.clientX) / W * (drag.b - drag.a);
+        if (Math.abs(drag.x - e.clientX) > 3) drag.moved = true;
+        view = clamp(drag.a + dt, drag.b + dt);
+      }
+      cursor = T(x);
+      draw();
+    });
+    function up(e) {
+      if (drag && !drag.moved) { var rect = cv.getBoundingClientRect(); cursor = T(e.clientX - rect.left); draw(); }
+      drag = null;
+    }
+    cv.addEventListener("pointerup", up);
+    cv.addEventListener("pointercancel", function () { drag = null; });
+    cv.addEventListener("wheel", function (e) {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      var rect = cv.getBoundingClientRect();
+      zoom(e.deltaY < 0 ? 1 : -1, T(e.clientX - rect.left));
+    }, { passive: false });
+    cv.addEventListener("keydown", function (e) {
+      var span = view.b - view.a;
+      if (e.key === "ArrowLeft") { go(view.a - span * 0.2, view.b - span * 0.2, true); e.preventDefault(); }
+      else if (e.key === "ArrowRight") { go(view.a + span * 0.2, view.b + span * 0.2, true); e.preventDefault(); }
+      else if (e.key === "+" || e.key === "=") zoom(1);
+      else if (e.key === "-") zoom(-1);
+    });
+
+    colors();
+    size();
+    if (window.ResizeObserver) new ResizeObserver(size).observe(cv.parentNode);
+    else window.addEventListener("resize", size);
+
+    // first view: the whole run, then a slow zoom onto the injected error
+    view = { a: 0, b: D.end };
+    draw();
+    function start() { go(D.focus[0], D.focus[1], reduceMotion); }
+    if (reduceMotion || !("IntersectionObserver" in window)) { start(); return; }
+    var io = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { io.disconnect(); setTimeout(start, 500); }
+    }, { threshold: 0.5 });
+    io.observe(root);
   }
 
   /* ---------- count-up numbers ----------

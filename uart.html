@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-site="online">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UART verification report | Atanu Mondal</title>
+  <script src="site.js?v=8"></script>
+  <meta name="description" content="A UVM verification report for a UART: results, coverage, a bug story and a real waveform.">
+  <meta name="theme-color" content="#0a0e17">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0e17'/%3E%3Cpath d='M4 22h6V10h8v12h6V10h4' fill='none' stroke='%23ffc857' stroke-width='2.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="chrome">
+    <div class="chrome-in">
+      <a class="brand" href="index.html" aria-label="Atanu Mondal, overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#141c2c"/><path d="M3.5 16.5h4v-9h5v9h4v-9h3.5" fill="none" stroke="#ffc857" stroke-width="2" stroke-linejoin="miter"/></svg><span>Atanu Mondal</span></a>
+      <nav class="tabs" aria-label="Sections">
+        <a href="index.html">Overview</a>
+        <a href="projects.html" aria-current="page">Projects<span class="ind" aria-hidden="true"></span></a>
+        <a href="certifications.html">Certifications</a>
+        <a href="badges.html">Badges</a>
+        <a href="journey.html">Journey</a>
+      </nav>
+      <div class="chrome-btns">
+        <a class="mail" href="https://www.linkedin.com/in/atanu-mondal7" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a>
+        <a class="mail" href="mailto:2007atanu.mondal@gmail.com">Email</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="pagehead">
+      <div class="wrap">
+        <div class="busline">
+          <span class="sig">page</span>
+          <div class="pagebus-wrap"><div class="hexbus pagebus"><div class="in"><h1>UART report</h1></div></div></div>
+        </div>
+        <p class="page-intro">What my UVM testbench checked, what it caught, and a real waveform from the simulation.</p>
+      </div>
+    </section>
+
+    <div class="wrap vr">
+
+      <p class="vr-back" data-reveal><a href="projects.html#uart">&larr; All projects</a><span>UART TX/RX &middot; SystemVerilog &middot; UVM</span></p>
+
+      <ul class="vr-stats">
+        <li data-reveal style="--i:0"><span class="num"><span data-count="1000">1000</span><small>/ 1000</small></span><span class="lbl">loopback transactions passed</span></li>
+        <li data-reveal style="--i:1"><span class="num"><span data-count="100">100</span><small>%</small></span><span class="lbl">functional coverage across 9 bins</span></li>
+        <li data-reveal style="--i:2"><span class="num"><span data-count="0">0</span></span><span class="lbl">scoreboard failures in loopback</span></li>
+        <li data-reveal style="--i:3"><span class="num"><span data-count="101">101</span></span><span class="lbl">frames matched in the bit-bang run</span></li>
+      </ul>
+
+      <div class="eyebrow" data-reveal aria-hidden="true"><b>01</b><i></i><span>waveform</span></div>
+      <h2 class="vr-h">The line, as the simulator saw it</h2>
+      <p class="lede">A capture from the start of a bit-bang run, where the testbench drives the receiver line itself. I decoded the frames from <code>rx_in</code> to label them. Drag to pan, use the buttons or Ctrl and scroll to zoom, and hover to read values.</p>
+
+      <section class="panel wv" id="wave" aria-label="Waveform viewer for the bit-bang capture">
+        <div class="panel-bar"><span>uart-bitbang.vcd</span><span class="wv-time" data-wave-t aria-live="off">t = 0 &micro;s</span></div>
+        <div class="wv-tools">
+          <button type="button" class="wb" data-wave-go="focus">Injected error</button>
+          <button type="button" class="wb" data-wave-go="fit">Fit all</button>
+          <button type="button" class="wb ic" data-wave-zoom="-1" aria-label="Zoom out">&minus;</button>
+          <button type="button" class="wb ic" data-wave-zoom="1" aria-label="Zoom in">+</button>
+          <a class="wb dl" href="assets/uart/uart-bitbang.vcd" download>Download VCD</a>
+        </div>
+        <div class="wv-body">
+          <ul class="wv-names" aria-hidden="true"></ul>
+          <div class="wv-cv"><canvas tabindex="0" aria-label="Waveform. Drag to pan. Arrow keys pan, plus and minus zoom."></canvas></div>
+        </div>
+        <p class="wv-legend"><span class="lg-bus">decoded frame</span><span class="lg-err">stop bit low</span><span class="lg-pulse">rx_error</span></p>
+        <script type="application/json" id="wave-data">{"end":2658485,"sig":[{"n":"rst_n","k":"bit","c":[[0,"0"],[100,"1"]]},{"n":"rx_sel","k":"bit","c":[[0,"0"],[6,"1"]]},{"n":"rx_in","k":"bit","c":[[0,"1"],[106,"0"],[78216,"1"],[95576,"0"],[104256,"1"],[191056,"0"],[199736,"1"],[208416,"0"],[217096,"1"],[225776,"0"],[234456,"1"],[243136,"0"],[251816,"1"],[260496,"0"],[269176,"1"],[286536,"0"],[303896,"1"],[312576,"0"],[321256,"1"],[329936,"0"],[338616,"1"],[347296,"0"],[355976,"1"],[382016,"0"],[390696,"1"],[399376,"0"],[460136,"1"],[477496,"0"],[546936,"1"],[572976,"0"],[590336,"1"],[599016,"0"],[607696,"1"],[651096,"0"],[659776,"1"],[668456,"0"],[693986,"1"],[702496,"0"],[711006,"1"],[728026,"0"],[736536,"1"],[762236,"0"],[770916,"1"],[779596,"0"],[788276,"1"],[805636,"0"],[814316,"1"],[831676,"0"],[840356,"1"],[857716,"0"],[875076,"1"],[883756,"0"],[892436,"1"],[901116,"0"],[935836,"1"],[953196,"0"],[961876,"1"],[970556,"0"],[979236,"1"],[987916,"0"],[996596,"1"],[1005276,"0"],[1013956,"1"],[1022636,"0"],[1031316,"1"],[1048676,"0"],[1066036,"1"],[1083396,"0"],[1126796,"1"],[1144156,"0"],[1152836,"1"],[1196236,"0"],[1222276,"1"],[1239636,"0"],[1248316,"1"],[1265676,"0"],[1317756,"1"],[1335116,"0"],[1395876,"1"],[1430596,"0"],[1439276,"1"],[1447956,"0"],[1456636,"1"],[1473996,"0"],[1491356,"1"],[1526076,"0"],[1560796,"1"],[1569476,"0"],[1595516,"1"],[1621556,"0"],[1638916,"1"],[1664956,"0"],[1673636,"1"],[1682316,"0"],[1699676,"1"],[1717036,"0"],[1743076,"1"],[1751756,"0"],[1769116,"1"],[1812516,"0"],[1821196,"1"],[1838556,"0"],[1855916,"1"],[1907996,"0"],[1916676,"1"],[1934036,"0"],[1942716,"1"],[1951396,"0"],[1960076,"1"],[1968756,"0"],[1986116,"1"],[2003476,"0"],[2055556,"1"],[2072916,"0"],[2081596,"1"],[2098956,"0"],[2107636,"1"],[2133676,"0"],[2151036,"1"],[2159716,"0"],[2177076,"1"],[2194436,"0"],[2220476,"1"],[2229156,"0"],[2246516,"1"],[2263876,"0"],[2272556,"1"],[2289916,"0"],[2298596,"1"],[2341996,"0"],[2350676,"1"],[2385396,"0"],[2394076,"1"],[2402756,"0"],[2411436,"1"],[2446156,"0"],[2463516,"1"],[2480876,"0"],[2489556,"1"],[2506916,"0"],[2515596,"1"],[2524276,"0"],[2532956,"1"],[2550316,"0"],[2558996,"1"],[2576356,"0"],[2585036,"1"],[2602396,"0"],[2628436,"1"],[2637116,"0"],[2645796,"1"]]},{"n":"rx_data","k":"bus","c":[[0,"00"],[177695,"FF"],[273175,"55"],[368655,"AA"],[464135,"01"],[559615,"80"],[737195,"61"],[844355,"6D"],[939835,"0A"],[1035315,"55"],[1130795,"06"],[1226275,"1F"],[1321755,"03"],[1417235,"C0"],[1512715,"CD"],[1608195,"88"],[1703675,"2E"],[1799155,"E4"],[1894635,"F3"],[1990115,"2B"],[2085595,"60"],[2181075,"27"],[2276555,"64"],[2372035,"DF"],[2467515,"3D"],[2562995,"6B"],[2658475,"A3"]]},{"n":"rx_ready","k":"bit","c":[[0,"0"],[82225,"1"],[82235,"0"],[177695,"1"],[177705,"0"],[273175,"1"],[273185,"0"],[368655,"1"],[368665,"0"],[464135,"1"],[464145,"0"],[559615,"1"],[559625,"0"],[737195,"1"],[737205,"0"],[844355,"1"],[844365,"0"],[939835,"1"],[939845,"0"],[1035315,"1"],[1035325,"0"],[1130795,"1"],[1130805,"0"],[1226275,"1"],[1226285,"0"],[1321755,"1"],[1321765,"0"],[1417235,"1"],[1417245,"0"],[1512715,"1"],[1512725,"0"],[1608195,"1"],[1608205,"0"],[1703675,"1"],[1703685,"0"],[1799155,"1"],[1799165,"0"],[1894635,"1"],[1894645,"0"],[1990115,"1"],[1990125,"0"],[2085595,"1"],[2085605,"0"],[2181075,"1"],[2181085,"0"],[2276555,"1"],[2276565,"0"],[2372035,"1"],[2372045,"0"],[2467515,"1"],[2467525,"0"],[2562995,"1"],[2563005,"0"],[2658475,"1"],[2658485,"0"]]},{"n":"rx_error","k":"bit","c":[[0,"0"],[655095,"1"],[655105,"0"]]}],"frames":[[106,86906,"00",0],[95576,182376,"FF",0],[191056,277856,"55",0],[286536,373336,"AA",0],[382016,468816,"01",0],[477496,564296,"80",0],[572976,659776,"FA",1],[762236,849036,"6D",0],[857716,944516,"0A",0],[953196,1039996,"55",0],[1048676,1135476,"06",0],[1144156,1230956,"1F",0],[1239636,1326436,"03",0],[1335116,1421916,"C0",0],[1430596,1517396,"CD",0],[1526076,1612876,"88",0],[1621556,1708356,"2E",0],[1717036,1803836,"E4",0],[1812516,1899316,"F3",0],[1907996,1994796,"2B",0],[2003476,2090276,"60",0],[2098956,2185756,"27",0],[2194436,2281236,"64",0],[2289916,2376716,"DF",0],[2385396,2472196,"3D",0],[2480876,2567676,"6B",0],[2576356,2663156,"A3",0]],"focus":[545000,685000],"mark":655095}</script>
+      </section>
+      <p class="note">The red frame is byte <code>0xFA</code> with its stop bit forced low. The receiver raises <code>rx_error</code> mid-stop-bit and does not update <code>rx_data</code>, which stays at <code>0x80</code> from the previous frame. Run on Questa Starter Edition, 100 MHz clock, 115200 baud.</p>
+
+      <div class="eyebrow" data-reveal aria-hidden="true"><b>02</b><i></i><span>runs</span></div>
+      <h2 class="vr-h">Two runs, side by side</h2>
+      <div class="vr-table-wrap" data-reveal>
+        <table class="vr-table">
+          <thead><tr><th>run</th><th>transactions</th><th>PASS</th><th>FAIL</th><th>UVM_ERROR</th><th>coverage</th><th>sim time</th></tr></thead>
+          <tbody>
+            <tr><td>Loopback</td><td>1000</td><td class="ok">1000</td><td>0</td><td>0</td><td class="ok">100%</td><td>86.84 ms</td></tr>
+            <tr><td>Bit-bang</td><td>101</td><td class="ok">101</td><td class="warn">7</td><td class="warn">7</td><td class="ok">100%</td><td>10.22 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The bit-bang run injects bad stop bits on purpose, to exercise the error path. The scoreboard's FAIL count is the frames it flagged. Both runs reach 100% coverage, and the bit-bang run is the one that covers the error bin.</p>
+
+      <div class="eyebrow" data-reveal aria-hidden="true"><b>03</b><i></i><span>what is checked</span></div>
+      <h2 class="vr-h">Three layers of checking</h2>
+      <ul class="vr-checks">
+        <li data-reveal style="--i:0"><h3>Scoreboard</h3><p>A reference model predicts every received byte. Each frame is compared as it arrives, and the totals are printed at the end of the run.</p></li>
+        <li data-reveal style="--i:1"><h3>Assertions</h3><p>SystemVerilog assertions on the interface check the start bit, the stop bit, and that the bit period stays inside the baud-rate tolerance.</p></li>
+        <li data-reveal style="--i:2"><h3>Coverage</h3><p>Hand-counted in a <code>uvm_subscriber</code>, because my simulator has no covergroup. It tracks the data range, six corner values and whether the error path was exercised.</p></li>
+      </ul>
+
+      <div class="eyebrow" data-reveal aria-hidden="true"><b>04</b><i></i><span>bug story</span></div>
+      <h2 class="vr-h">tx_busy rose before tx_start fell</h2>
+      <div class="panel vr-bug" data-reveal>
+        <div class="panel-bar"><span>handshake.bug</span><span class="chip is-pass"><span class="dot" aria-hidden="true"></span>Fixed</span></div>
+        <div class="vr-bug-in">
+          <div class="vr-bug-text">
+            <h3>Symptom</h3>
+            <p><code>tx_busy</code> went high while <code>tx_start</code> was still high, so the two signals overlapped when they should have been in sequence.</p>
+            <h3>Fix</h3>
+            <p><code>tx_start</code> now drops low first, and <code>tx_busy</code> only goes high once it has seen <code>tx_start</code> low.</p>
+            <p class="note">The drawing is a schematic of the ordering, not a capture.</p>
+          </div>
+          <svg class="bug-svg" viewBox="0 0 640 250" role="img" aria-label="Schematic of the handshake bug. Before the fix, tx_busy rises while tx_start is still high. After the fix, tx_start falls first and tx_busy rises after it.">
+  <g class="bg-lbl"><text x="0" y="14">before</text><text x="0" y="150">after</text></g>
+  <g class="bg-rows" font-size="12">
+    <text x="0" y="56" class="sg">tx_start</text><text x="0" y="104" class="sg">tx_busy</text>
+    <text x="0" y="192" class="sg">tx_start</text><text x="0" y="240" class="sg">tx_busy</text>
+  </g>
+  <g class="bg-grid"><path d="M120 28V116M300 28V116M120 164V252M300 164V252M440 164V252"/></g>
+  <path class="bg-w" d="M90 70H120V40H380V70H620"/>
+  <path class="bg-w" d="M90 118H300V88H620"/>
+  <rect class="bg-bad" x="300" y="30" width="80" height="94" rx="4"/>
+  <text class="bg-tag is-bad" x="340" y="22" text-anchor="middle">busy before start drops</text>
+  <path class="bg-w" d="M90 206H120V176H300V206H620"/>
+  <path class="bg-w" d="M90 254H440V224H620" transform="translate(0 -6)"/>
+  <text class="bg-tag is-ok" x="370" y="158" text-anchor="middle">busy only after start is low</text>
+</svg>
+        </div>
+      </div>
+
+      <div class="eyebrow" data-reveal aria-hidden="true"><b>05</b><i></i><span>raw output</span></div>
+      <h2 class="vr-h">The simulator's own summary</h2>
+      <p class="lede">Copied as printed at the end of each run.</p>
+      <div class="vr-logs">
+        <details class="vr-log" data-reveal><summary>Loopback run <span>1000 transactions</span></summary><pre># UVM_INFO ../testbench/uart_coverage.sv(56) @ 86840295000: uvm_test_top.env.coverage [COV] ---- Coverage Report ----
+# UVM_INFO ../testbench/uart_coverage.sv(57) @ 86840295000: uvm_test_top.env.coverage [COV] Data Cover:     Covered
+# UVM_INFO ../testbench/uart_coverage.sv(58) @ 86840295000: uvm_test_top.env.coverage [COV] Corner Values: 6/6
+# UVM_INFO ../testbench/uart_coverage.sv(59) @ 86840295000: uvm_test_top.env.coverage [COV] Error: Not Found
+# UVM_INFO ../testbench/uart_coverage.sv(60) @ 86840295000: uvm_test_top.env.coverage [COV] Total Coverage: 100.00%
+# UVM_INFO ../testbench/uart_scoreboard.sv(62) @ 86840295000: uvm_test_top.env.scoreboard [SB] PASS=1000  FAIL=0
+#
+# --- UVM Report Summary ---
+#
+# ** Report counts by severity
+# UVM_INFO : 1010
+# UVM_WARNING :    0
+# UVM_ERROR :    0
+# UVM_FATAL :    0
+# ** Report counts by id
+# [COV]     5
+# [Questa UVM]     2
+# [RNTST]     1
+# [SB]  1001
+# [TEST_DONE]     1
+# ** Note: $finish    : C:/altera/25.1std/questa_fse/win64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
+#    Time: 86840295 ns  Iteration: 54  Instance: /uart_tb_top</pre></details>
+        <details class="vr-log" data-reveal><summary>Bit-bang run <span>101 transactions, error path</span></summary><pre># UVM_INFO ../testbench/uart_coverage.sv(54) @ 10216655000: uvm_test_top.env.coverage [COV] ---- Coverage Report ----
+# UVM_INFO ../testbench/uart_coverage.sv(55) @ 10216655000: uvm_test_top.env.coverage [COV] Data Cover:     Covered
+# UVM_INFO ../testbench/uart_coverage.sv(56) @ 10216655000: uvm_test_top.env.coverage [COV] Corner Values: 6/6
+# UVM_INFO ../testbench/uart_coverage.sv(57) @ 10216655000: uvm_test_top.env.coverage [COV] Error:     Found
+# UVM_INFO ../testbench/uart_coverage.sv(58) @ 10216655000: uvm_test_top.env.coverage [COV] Total Coverage: 100.00%
+# UVM_INFO ../testbench/uart_scoreboard.sv(62) @ 10216655000: uvm_test_top.env.scoreboard [SB] PASS=101  FAIL=7
+#
+# --- UVM Report Summary ---
+#
+# ** Report counts by severity
+# UVM_INFO :  111
+# UVM_WARNING :    0
+# UVM_ERROR :    7
+# UVM_FATAL :    0
+# ** Report counts by id
+# [COV]     5
+# [Questa UVM]     2
+# [RNTST]     1
+# [SB]   109
+# [TEST_DONE]     1
+# ** Note: $finish    : C:/altera/25.1std/questa_fse/win64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
+#    Time: 10216655 ns  Iteration: 54  Instance: /uart_tb_top</pre></details>
+      </div>
+
+      <p class="vr-foot" data-reveal><a class="repo" href="https://github.com/atanumondal7/UART">View the repository</a><a class="repo" href="projects.html#uart" style="margin-left:18px">Back to the project</a></p>
+    </div>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>&copy; 2026 Atanu Mondal. Kolkata, India.</p>
+      <ul>
+        <li><a href="mailto:2007atanu.mondal@gmail.com">2007atanu.mondal@gmail.com</a></li>
+        <li><a href="https://github.com/atanumondal7">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/atanu-mondal7" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
