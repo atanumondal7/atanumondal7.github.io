@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atanu Mondal | VLSI Design and Verification</title>
-  <script src="site.js?v=8"></script>
+  <script src="site.js?v=9"></script>
   <meta name="description" content="Atanu Mondal, a B.Tech student in VLSI design. SystemVerilog RTL, UVM testbenches and coverage-driven verification.">
   <meta name="theme-color" content="#0a0e17">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0e17'/%3E%3Cpath d='M4 22h6V10h8v12h6V10h4' fill='none' stroke='%23ffc857' stroke-width='2.6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -36,8 +36,12 @@
 
   <main id="main">
 
-    <section class="hero" aria-label="Introduction">
+    <section class="hero" aria-label="Introduction" data-spot>
       <div class="wrap">
+        <p class="cmd" aria-hidden="true">
+          <span class="cmd-l1"><b>$</b> vsim -c +UVM_TESTNAME=atanu_test</span>
+          <span class="cmd-l2"># UVM_INFO [RNTST] Running test atanu_test<i class="caret"></i></span>
+        </p>
         <div class="panel viewer" data-viewer>
           <div class="panel-bar">
             <span>atanu.wdb</span>
@@ -58,7 +62,7 @@
               <div class="vname">clk</div>
               <div class="vval" data-val="clk" aria-hidden="true">1</div>
               <div class="vwave vtrace" aria-hidden="true">
-                <svg class="wave" viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="M0 34H25V6H50V34H75V6H100V34H125V6H150V34H175V6H200V34H225V6H250V34H275V6H300V34H325V6H350V34H375V6H400V34H425V6H450V34H475V6H500V34H525V6H550V34H575V6H600V34H625V6H650V34H675V6H700V34H725V6H750V34H775V6H800V34H825V6H850V34H875V6H900V34H925V6H950V34H975V6H1000"/></svg>
+                <svg class="wave" viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="M0 34H25V6H50V34H75V6H100V34H125V6H150V34H175V6H200V34H225V6H250V34H275V6H300V34H325V6H350V34H375V6H400V34H425V6H450V34H475V6H500V34H525V6H550V34H575V6H600V34H625V6H650V34H675V6H700V34H725V6H750V34H775V6H800V34H825V6H850V34H875V6H900V34H925V6H950V34H975V6H1000"/><path class="flow" pathLength="1000" d="M0 34H25V6H50V34H75V6H100V34H125V6H150V34H175V6H200V34H225V6H250V34H275V6H300V34H325V6H350V34H375V6H400V34H425V6H450V34H475V6H500V34H525V6H550V34H575V6H600V34H625V6H650V34H675V6H700V34H725V6H750V34H775V6H800V34H825V6H850V34H875V6H900V34H925V6H950V34H975V6H1000"/></svg>
               </div>
             </div>
 
@@ -98,7 +102,7 @@
 
     <div class="wrap intro">
       <div data-reveal style="--i:0">
-        <p class="lead">I write digital designs in SystemVerilog and develop the testbenches that verify them, from coverage-driven benches to UVM environments. I taught myself the field from gate-level logic upward, and I like knowing why a circuit behaves the way it does.</p>
+        <p class="lead">I write digital designs in <mark class="kw">SystemVerilog</mark> and develop the <mark class="kw">testbenches</mark> that verify them, from coverage-driven benches to <mark class="kw">UVM</mark> environments. I taught myself the field from gate-level logic upward, and I like knowing why a circuit behaves the way it does.</p>
         <div class="actions">
           <a class="btn primary" href="projects.html">View projects</a>
           <a class="btn" href="mailto:2007atanu.mondal@gmail.com">Email me</a>
@@ -115,6 +119,13 @@
           <span class="chip is-sem"><span class="dot" aria-hidden="true"></span>First semester</span>
         </div>
       </aside>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>SystemVerilog</span><span>UVM</span><span>Questa</span><span>functional coverage</span><span>SVA assertions</span><span>scoreboards</span><span>constrained-random</span><span>gate-level</span><span>Bash scripting</span>
+        <span>SystemVerilog</span><span>UVM</span><span>Questa</span><span>functional coverage</span><span>SVA assertions</span><span>scoreboards</span><span>constrained-random</span><span>gate-level</span><span>Bash scripting</span>
+      </div>
     </div>
 
     <section class="section" aria-labelledby="results-h">

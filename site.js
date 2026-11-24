@@ -37,6 +37,7 @@
     initLightbox();
     initCounters();
     initWave();
+    initSpot();
   });
 
   /* ---------- error screen ---------- */
@@ -234,6 +235,24 @@
 
     var first = box.querySelector(".skill-item.is-active");
     select(first ? first.getAttribute("data-skill") : null);
+  }
+
+  /* ---------- pointer light on the landing hero ---------- */
+
+  function initSpot() {
+    var hero = document.querySelector("[data-spot]");
+    if (!hero || reduceMotion || !window.matchMedia("(hover: hover)").matches) return;
+    var raf = 0, x = 0, y = 0;
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      x = e.clientX - r.left; y = e.clientY - r.top + 40;
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        hero.style.setProperty("--mx", x + "px");
+        hero.style.setProperty("--my", y + "px");
+      });
+    });
   }
 
   /* ---------- waveform viewer (uart.html) ----------
