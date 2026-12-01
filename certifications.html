@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Certifications | Atanu Mondal</title>
   <script src="site.js?v=9"></script>
-  <meta name="description" content="Certificates earned by Atanu Mondal: a CodeSignal digital logic course path, two CodeSignal shell scripting courses, Verilog Fundamentals from Coddy and IBM's Statistics 101.">
+  <meta name="description" content="Certificates earned by Atanu Mondal: a CodeSignal digital logic course path, two CodeSignal shell scripting courses, a two-course Verilog section from Coddy and IBM's Statistics 101.">
   <meta name="theme-color" content="#0a0e17">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0e17'/%3E%3Cpath d='M4 22h6V10h8v12h6V10h4' fill='none' stroke='%23ffc857' stroke-width='2.6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,8 +48,8 @@
 
     <div class="wrap">
 
-      <h2 class="sec-h" id="path-h">Course paths</h2>
-      <p class="lede">A path is a set of courses. Finishing every course in it earns a certificate for the path as well.</p>
+      <h2 class="sec-h" id="path-h">Course paths and sections</h2>
+      <p class="lede">A path or section groups related courses. Finishing every course in a path earns a certificate for the path as well.</p>
 
       <div class="panel path">
         <div class="panel-bar"><span>foundations_of_digital_logic</span><span class="chip is-pass"><span class="dot" aria-hidden="true"></span>Path complete</span></div>
@@ -153,11 +153,19 @@
         </ul>
       </div>
 
-      <h2 class="sec-h" id="more-h">More courses</h2>
-      <p class="lede">Completed on their own.</p>
-
-      <div class="cards two">
-        <article class="panel cred" id="verilog-fundamentals" data-reveal style="--i:0">
+      <div class="panel path verilog">
+        <div class="panel-bar"><span>coddy_verilog</span><span class="chip is-pass"><span class="dot" aria-hidden="true"></span>2 courses completed</span></div>
+        <article class="cred cred-path" id="verilog-section" data-reveal style="--i:0">
+          <div class="cred-seal"><div class="hexseal" aria-hidden="true"><span>V</span></div></div>
+          <div class="cred-main">
+            <h3>Verilog</h3>
+            <p class="cred-meta"><span class="issuer">Coddy</span><span class="chip is-sem">Section</span></p>
+            <p class="cred-desc">A Coddy section on Verilog hardware description: first the language itself, then RTL design and verification. Each course has its own certificate.</p>
+            <div class="progress"><ol class="segs" style="--n:2" aria-hidden="true"><li class="on" style="--k:0"></li><li class="on" style="--k:1"></li></ol><p class="cred-meta">2 courses completed</p></div>
+          </div>
+        </article>
+        <ul class="tree" aria-label="Courses completed in this section">
+          <li class="cred cred-child" id="verilog-fundamentals" data-reveal style="--i:0">
             <div class="cred-seal"><div class="hexseal" aria-hidden="true"><span>VLOG</span></div></div>
             <div class="cred-main">
               <h3>Verilog Fundamentals</h3>
@@ -165,8 +173,24 @@
               <p class="cred-desc">Hands-on Verilog from the ground up: operators, gates and continuous assignment, decision making, number systems, modules and procedural blocks, finishing with a traffic light controller state machine.</p>
               <div class="cred-actions"><button type="button" class="btn primary sm" data-view data-kind="certificate" data-title="Verilog Fundamentals" data-image="assets/certificates/verilog-fundamentals" data-verify="https://coddy.tech/certifications/elhWrw-verilog-BqNii0" data-verify-label="Verify on Coddy">View certificate</button><a class="btn sm" href="https://coddy.tech/certifications/elhWrw-verilog-BqNii0" target="_blank" rel="noopener">Verify on Coddy<span class="sr"> (opens in a new tab)</span></a></div>
             </div>
-          </article>
-        <article class="panel cred" id="statistics-101" data-reveal style="--i:1">
+          </li>
+          <li class="cred cred-child" id="verilog-rtl-design-and-verification" data-reveal style="--i:1">
+            <div class="cred-seal"><div class="hexseal" aria-hidden="true"><span>RTL</span></div></div>
+            <div class="cred-main">
+              <h3>Verilog RTL Design &amp; Verification</h3>
+              <p class="cred-meta"><span class="issuer">Coddy</span><time datetime="2026-12-01">1 December 2026</time></p>
+              <p class="cred-desc">Going beyond the basics: describing hardware at the register-transfer level in Verilog, then writing testbenches to check that the design behaves as intended.</p>
+              <div class="cred-actions"><button type="button" class="btn primary sm" data-view data-kind="certificate" data-title="Verilog RTL Design &amp; Verification" data-image="assets/certificates/verilog-rtl-design-and-verification" data-verify="https://coddy.tech/certifications/elhWrw-verilog-vg2_1f" data-verify-label="Verify on Coddy">View certificate</button><a class="btn sm" href="https://coddy.tech/certifications/elhWrw-verilog-vg2_1f" target="_blank" rel="noopener">Verify on Coddy<span class="sr"> (opens in a new tab)</span></a></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <h2 class="sec-h" id="more-h">More courses</h2>
+      <p class="lede">Completed on their own.</p>
+
+      <div class="cards two">
+        <article class="panel cred" id="statistics-101" data-reveal style="--i:0">
             <div class="cred-seal"><div class="hexseal" aria-hidden="true"><span>STAT</span></div></div>
             <div class="cred-main">
               <h3>Statistics 101</h3>
