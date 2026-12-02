@@ -572,7 +572,9 @@
      with the file name shown in data-image. */
 
   function initLightbox() {
-    var triggers = [].slice.call(document.querySelectorAll("[data-view]"));
+    var allTriggers = [].slice.call(document.querySelectorAll("[data-view]"));
+    // a second trigger for the same image (data-dup) opens it without being counted twice
+    var triggers = allTriggers.filter(function (t) { return !t.hasAttribute("data-dup"); });
     if (!triggers.length || !window.HTMLDialogElement) return;
 
     var EXT = ["png", "jpg", "jpeg", "webp"];
@@ -652,10 +654,14 @@
       tryNext();
     }
 
-    triggers.forEach(function (t) {
+    allTriggers.forEach(function (t) {
       t.addEventListener("click", function () {
         opener = t;
-        show(triggers.indexOf(t));
+        var at = triggers.indexOf(t);
+        if (at < 0) {
+          triggers.forEach(function (o, k) { if (o.getAttribute("data-image") === t.getAttribute("data-image")) at = k; });
+        }
+        show(Math.max(at, 0));
         dlg.showModal();
       });
     });
